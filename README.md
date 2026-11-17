@@ -3,9 +3,7 @@
 ![](https://img.shields.io/badge/status-early%20development-orange?style=flat-square)
 [![GitHub](https://img.shields.io/badge/GitHub-Andorra--Labs%2FAndorra--Code-181717?style=flat-square&logo=github)](https://github.com/Andorra-Labs/Andorra-Code)
 
-Andorra Code is a coding tool from Andorra Labs that helps you understand, navigate, and work with your codebase.
-
-<!-- TODO: Replace with a one-paragraph description of what Andorra Code does and who it is for. -->
+**Andorra Code is an agentic coding tool for building repeatable agentic graphs.** Design a workflow once, then run it again and again with consistent results. JEV cuts token use along the way, so your quota goes further.
 
 > [!NOTE]
 > Andorra Code is in early development. Features, commands, and APIs may change without notice.
