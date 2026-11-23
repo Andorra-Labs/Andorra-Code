@@ -36,7 +36,22 @@ Documentation, accounts and membership are at [andorracode.com](https://andorrac
 
 ## Graph examples
 
-Coming soon. This section will walk through example graphs and how to build them with Andorra Code.
+You don't have to build a graph by hand. Describe the graph you want and the agent builds it for you:
+
+1. In Andorra Code, type `/graph-manager`.
+2. Describe your graph in plain language: the steps, what each step should do, and which model should run it. For example:
+
+   ```text
+   /graph-manager Build a graph that plans a change with my cloud model, writes the code
+   with my local model, then has the cloud model review the result and send it back for
+   fixes until the review passes.
+   ```
+
+3. Answer any questions the agent asks, then run the graph it builds.
+
+Use `/graph-manager` again to change or remove a graph: describe what should be different and the agent edits it.
+
+Example graphs are coming soon.
 
 ## Plugins and extensions
 
