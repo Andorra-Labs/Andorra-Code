@@ -44,7 +44,7 @@ Coming soon. This section will cover how to install, use, and build plugins and 
 
 ## Reporting bugs
 
-We welcome your feedback. Please [open an issue](https://github.com/Andorra-Labs/Andorra-Code/issues) on GitHub to report a bug or request a feature.
+We welcome your feedback. To report a bug, run `/bug-report` in Andorra Code. Issues on this GitHub repository are not monitored.
 
 ## Contributing
 
