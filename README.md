@@ -2,23 +2,37 @@
 
 ![](https://img.shields.io/badge/status-early%20development-orange?style=flat-square)
 [![GitHub](https://img.shields.io/badge/GitHub-Andorra--Labs%2FAndorra--Code-181717?style=flat-square&logo=github)](https://github.com/Andorra-Labs/Andorra-Code)
+[![Website](https://img.shields.io/badge/website-andorracode.com-2563eb?style=flat-square)](https://andorracode.com)
 
-**Andorra Code is an agentic coding tool for building repeatable agentic graphs.** Design a workflow once, then run it again and again with consistent results. JEV cuts token use along the way, so your quota goes further.
+**Andorra Code is an agentic coding tool for building repeatable agentic graphs that mix cloud and local models.** Design a workflow once, send the hard steps to your cloud subscription and the routine ones to a model on your own machine, then run it again and again with consistent results. JEV cuts token use along the way, so your subscription stretches even further.
 
 > [!NOTE]
 > Andorra Code is in early development. Features, commands, and APIs may change without notice.
 
 ## Get started
 
-<!-- TODO: Fill in once the first release is available. -->
+1. Install Andorra Code with npm. This needs [Node.js](https://nodejs.org) 22.19 or newer and works on Windows, macOS and Linux:
 
-1. Install Andorra Code:
-
-   ```bash
-   # Installation instructions coming soon
+   ```sh
+   npm install -g @andorra-labs/code
    ```
 
-2. Navigate to your project directory and run Andorra Code.
+   This gives you the `andorra` command and its alias `andorracode`.
+
+2. Navigate to your project directory and run Andorra Code:
+
+   ```sh
+   cd /path/to/your/project
+   andorra
+   ```
+
+3. On first launch, type `/providers` to add a model provider, then describe the work you want done.
+
+To update to the latest release, run `andorra update`.
+
+## Website
+
+Documentation, accounts and membership are at [andorracode.com](https://andorracode.com).
 
 ## Graph examples
 
