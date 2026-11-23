@@ -50,22 +50,22 @@ Documentation, accounts and membership are at [andorracode.com](https://andorrac
 
 ## Graph examples
 
-You don't have to build a graph by hand. Describe the graph you want and the agent builds it for you:
+Use `/graph-manager` to build, change or remove a graph. Describe the graph and the agent builds it. For example:
 
-1. In Andorra Code, type `/graph-manager`.
-2. Describe your graph in plain language: the steps, what each step should do, and which model should run it. For example:
+```text
+/graph-manager Build a feature-development graph:
 
-   ```text
-   /graph-manager Build a graph that plans a change with my cloud model, writes the code
-   with my local model, then has the cloud model review the result and send it back for
-   fixes until the review passes.
-   ```
-
-3. Answer any questions the agent asks, then run the graph it builds.
-
-Use `/graph-manager` again to change or remove a graph: describe what should be different and the agent edits it.
-
-Example graphs are coming soon.
+1. Orchestrator (Claude Opus 5.5): read the task, explore the repo, write a plan and
+   split it into independent work items.
+2. Implementer subagents (local qwen3-coder, up to 4 in parallel): each takes one work
+   item, writes the code and runs the tests for the files it touched.
+3. Test fixer (local qwen3-coder): once every work item is done, run the full test
+   suite and fix failures. Retry up to 3 times, then escalate to the orchestrator.
+4. Code reviewer (Claude Sonnet 5.5): review the combined diff against the plan. Send
+   any findings back to the orchestrator, which reassigns them to implementers. Loop
+   until the review passes.
+5. Summarizer (Claude Haiku 5.5): write up what changed and what was tested.
+```
 
 ## Plugins and extensions
 
