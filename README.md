@@ -17,6 +17,14 @@
 
 ## Get started
 
+Andorra Code comes as a terminal app (TUI) and a desktop app (GUI).
+
+### Desktop app
+
+Download the desktop app from [andorracode.com](https://andorracode.com).
+
+### Terminal app
+
 1. Install Andorra Code with npm. This needs [Node.js](https://nodejs.org) 22.19 or newer and works on Windows, macOS and Linux:
 
    ```sh
@@ -34,7 +42,7 @@
 
 3. On first launch, type `/providers` to add a model provider, then describe the work you want done.
 
-To update to the latest release, run `andorra update`.
+To update the terminal app to the latest release, run `andorra update`.
 
 ## Website
 
