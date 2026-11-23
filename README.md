@@ -57,14 +57,15 @@ Use `/graph-manager` to build, change or remove a graph. Describe the graph and 
 
 1. Orchestrator (Claude Opus 5.5): read the task, explore the repo, write a plan and
    split it into independent work items.
-2. Implementer subagents (local qwen3-coder, up to 4 in parallel): each takes one work
+2. Implementer subagents (local Qwen3.8 27B, up to 4 in parallel): each takes one work
    item, writes the code and runs the tests for the files it touched.
-3. Test fixer (local qwen3-coder): once every work item is done, run the full test
+3. Test fixer (local Qwen3.8 27B): once every work item is done, run the full test
    suite and fix failures. Retry up to 3 times, then escalate to the orchestrator.
 4. Code reviewer (Claude Sonnet 5.5): review the combined diff against the plan. Send
    any findings back to the orchestrator, which reassigns them to implementers. Loop
    until the review passes.
-5. Summarizer (Claude Haiku 5.5): write up what changed and what was tested.
+5. Summarizer (Claude Haiku 5.5): update the changelog and the documentation to match
+   the change, then write up what changed and what was tested.
 ```
 
 ## Plugins and extensions
