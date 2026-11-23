@@ -4,7 +4,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Andorra--Labs%2FAndorra--Code-181717?style=flat-square&logo=github)](https://github.com/Andorra-Labs/Andorra-Code)
 [![Website](https://img.shields.io/badge/website-andorracode.com-2563eb?style=flat-square)](https://andorracode.com)
 
-**Andorra Code is an agentic coding tool for building repeatable agentic graphs that mix cloud and local models.** Design a workflow once, send the hard steps to your cloud subscription and the routine ones to a model on your own machine, then run it again and again with consistent results. JEV cuts token use along the way, so your subscription stretches further.
+**Andorra Code is an agentic coding tool for building repeatable agentic graphs that mix cloud and local models.** Design a workflow once, send the hard steps to your cloud subscription and the routine ones to a model on your own machine, then run it again and again with consistent results. JEV cuts token use along the way, so your subscription stretches even further.
 
 > [!NOTE]
 > Andorra Code is in early development. Features, commands, and APIs may change without notice.
