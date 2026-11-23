@@ -46,16 +46,10 @@ Coming soon. This section will cover how to install, use, and build plugins and 
 
 We welcome your feedback. To report a bug, run `/bug-report` in Andorra Code. Issues on this GitHub repository are not monitored.
 
-## Contributing
+## About this repository
 
-Contributions are welcome. To get started:
-
-1. Fork the repository and create a branch from `main`.
-2. Make your changes.
-3. Open a pull request against `main` describing what you changed and why.
+This repository is only the landing page and documentation for Andorra Code. The source code is not published here, and pull requests are not accepted.
 
 ## License
 
-<!-- TODO: Add license information. -->
-
-License to be determined.
+Andorra Code is closed source.
