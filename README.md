@@ -36,7 +36,22 @@ Documentation, accounts and membership are at [andorracode.com](https://andorrac
 
 ## Graph examples
 
-Coming soon. This section will walk through example graphs and how to build them with Andorra Code.
+You don't have to build a graph by hand. Describe the graph you want and the agent builds it for you:
+
+1. In Andorra Code, type `/graph-manager`.
+2. Describe your graph in plain language: the steps, what each step should do, and which model should run it. For example:
+
+   ```text
+   /graph-manager Build a graph that plans a change with my cloud model, writes the code
+   with my local model, then has the cloud model review the result and send it back for
+   fixes until the review passes.
+   ```
+
+3. Answer any questions the agent asks, then run the graph it builds.
+
+Use `/graph-manager` again to change or remove a graph: describe what should be different and the agent edits it.
+
+Example graphs are coming soon.
 
 ## Plugins and extensions
 
@@ -44,18 +59,12 @@ Coming soon. This section will cover how to install, use, and build plugins and 
 
 ## Reporting bugs
 
-We welcome your feedback. Please [open an issue](https://github.com/Andorra-Labs/Andorra-Code/issues) on GitHub to report a bug or request a feature.
+We welcome your feedback. To report a bug, run `/bug-report` in Andorra Code. Issues on this GitHub repository are not monitored.
 
-## Contributing
+## About this repository
 
-Contributions are welcome. To get started:
-
-1. Fork the repository and create a branch from `main`.
-2. Make your changes.
-3. Open a pull request against `main` describing what you changed and why.
+This repository is only the landing page and documentation for Andorra Code. The source code is not published here, and pull requests are not accepted.
 
 ## License
 
-<!-- TODO: Add license information. -->
-
-License to be determined.
+Andorra Code is closed source.
