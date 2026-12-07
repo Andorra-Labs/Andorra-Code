@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>The coding agent you design.</strong><br>
-  Build repeatable multi-agent graphs across cloud and local models, powered by Andorra One.
+  Build repeatable multi-agent graphs across cloud and local models, powered by Andorra's Harness.
 </p>
 
 <p align="center">
@@ -20,9 +20,9 @@
 
 ---
 
-**Andorra Code** is an agentic coding tool for building repeatable multi-agent workflows as graphs. Design a workflow once — routing complex steps to cloud frontier models and routine steps to fast or local models — and run it again and again with consistent results.
+**Andorra Code** is an agentic coding tool for building repeatable multi-agent workflows as graphs. Design a workflow once, routing complex steps to cloud frontier models and routine steps to fast or local models, then run it again and again with consistent results.
 
-Along the way, **Andorra One**, our System One model, handles routine decisions so your main models focus on the hard work and your subscriptions and quotas go further.
+Along the way, **Andorra One**, our own proprietary trained System One decision model, handles routine decisions so your main models focus on the hard work and your subscriptions and quotas go further.
 
 > [!NOTE]
 > Andorra Code is in active development. Features, commands, and APIs may change without notice.
@@ -56,7 +56,7 @@ cd /path/to/your/project
 andorra
 ```
 
-On first launch, type `/providers` to connect a model — bring your Claude, Codex, or Antigravity subscription, add an API key, or point it at a local model server. Run `andorra update` anytime to upgrade to the latest release.
+On first launch, type `/providers` to connect a model. Bring your Claude, Codex, or Antigravity subscription, add an API key, or point it at a local model server. Run `andorra update` anytime to upgrade to the latest release.
 
 ## Example graphs
 
