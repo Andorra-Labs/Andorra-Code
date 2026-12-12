@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { lstat, readdir, readFile } from 'node:fs/promises';
+import { lstat, readdir, readFile, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -142,15 +142,36 @@ async function validateEntry(kind, entry, seenIds, errors) {
       fail(errors, `${label}: path escapes repository root`);
       return;
     }
-    let stats;
+    let canonicalBase;
     try {
-      stats = await lstat(target);
+      canonicalBase = await realpath(BASE_DIR);
     } catch {
-      fail(errors, `${label}: local path does not exist: ${entry.path}`);
+      fail(errors, `${label}: could not resolve repository root`);
       return;
     }
-    if (stats.isSymbolicLink()) {
-      fail(errors, `${label}: symbolic links are not allowed`);
+    let current = BASE_DIR;
+    let stats;
+    for (const part of entry.path.split('/')) {
+      current = join(current, part);
+      try {
+        stats = await lstat(current);
+      } catch {
+        fail(errors, `${label}: local path does not exist: ${entry.path}`);
+        return;
+      }
+      if (stats.isSymbolicLink()) {
+        fail(errors, `${label}: symbolic links are not allowed`);
+        return;
+      }
+    }
+    try {
+      const canonicalTarget = await realpath(target);
+      if (!isContained(canonicalBase, canonicalTarget)) {
+        fail(errors, `${label}: path escapes repository root`);
+        return;
+      }
+    } catch {
+      fail(errors, `${label}: could not resolve local path: ${entry.path}`);
       return;
     }
     if (kind === 'plugins') {
@@ -159,7 +180,13 @@ async function validateEntry(kind, entry, seenIds, errors) {
         return;
       }
       try {
-        const manifest = JSON.parse(await readFile(join(target, 'andorra-plugin.json'), 'utf8'));
+        const manifestPath = join(target, 'andorra-plugin.json');
+        const manifestStat = await lstat(manifestPath);
+        if (manifestStat.isSymbolicLink() || !manifestStat.isFile()) {
+          fail(errors, `${label}: andorra-plugin.json must be a regular file`);
+          return;
+        }
+        const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
         if (!manifest || typeof manifest.name !== 'string' || !manifest.name.trim()) {
           fail(errors, `${label}: andorra-plugin.json must contain a non-empty name`);
         }
