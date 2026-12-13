@@ -20,8 +20,7 @@
 
 <p align="center">
   <a href="#get-started">Get Started</a> ·
-  <a href="#official-plugins-skills--graphs">Official Plugins &amp; Skills</a> ·
-  <a href="#example-graphs">Example Graphs</a> ·
+  <a href="#official-plugins-skills--graphs">Official Plugins, Skills &amp; Graphs</a> ·
   <a href="#documentation--feedback">Documentation</a>
 </p>
 
@@ -75,31 +74,11 @@ Approved plugins, skills/skillsets, and example graphs will appear here and in t
 
 - **Official Skills & Skillsets (`Andorra`):** Watch this repository for upcoming opt-in skillsets published under `Andorra`. Andorra Code also ships built-in skills (such as `/graph-manager`, `/doctor`, `/diagram`, and `/mockup`) visible at the top of **Discover**.
 - **Approved Plugins:** *None published yet — check [`catalog.json`](catalog.json) or open **Discover** in Andorra Code for the latest list.*
-- **Example Graphs:** *None published yet — see [Example graphs](#example-graphs) below or [`graphs/`](graphs/).*
+- **Example Graphs:** *None published yet — check [`catalog.json`](catalog.json), [`graphs/`](graphs/), or open **Discover** in Andorra Code for the latest list.*
 
 ### Installing from the terminal
 
 You can also install any plugin or skill directly from the terminal app with `/plugins` or `/skills` using a GitHub URL (including subdirectory URLs like `https://github.com/Andorra-Labs/Andorra-Code/tree/main/plugins/<name>`).
-
-## Example graphs
-
-Build and edit graphs visually with the local **Graph Builder** (`andorra graph` or `/graph`), import approved example graphs in 1 click from **Discover**, or describe one in natural language using `/graph-manager`:
-
-```text
-/graph-manager Build a feature-development graph:
-
-1. Orchestrator (Claude Opus 5.5): read the task, explore the repo, write a plan,
-   and split it into independent work items.
-2. Implementer subagents (local Qwen3.8 27B, up to 4 in parallel): each takes one
-   work item, writes the code, and runs tests for the files it touched.
-3. Test fixer (local Qwen3.8 27B): once every work item is done, run the full test
-   suite and fix failures. Retry up to 3 times, then escalate to the orchestrator.
-4. Code reviewer (Claude Sonnet 5.5): review the combined diff against the plan.
-   Send findings back to the orchestrator, which reassigns them to implementers.
-   Loop until the review passes.
-5. Summarizer (Claude Haiku 5.5): update the changelog and documentation to match
-   the change, then write up what changed and what was tested.
-```
 
 ## Documentation & feedback
 
