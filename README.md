@@ -105,8 +105,10 @@ Build and edit graphs visually with the local **Graph Builder** (`andorra graph`
 
 - **Website & accounts:** [code.andorralabs.com](https://code.andorralabs.com)
 - **Documentation:** [code.andorralabs.com/docs](https://code.andorralabs.com/docs)
-- **Bug reports:** Run `/bug-report` inside Andorra Code (issues on this GitHub repository are not monitored)
+- **Bug reports & security:** Run `/bug-report` inside Andorra Code to send a private report (issues on this GitHub repository are not monitored; see [SECURITY.md](SECURITY.md))
 
-## About this repository
+## License & about this repository
 
 This repository is the public home for Andorra Code's overview, official plugins and skills catalog, example graphs, and guides. Andorra Code is closed source, and external pull requests are not accepted here.
+
+© 2026 Andorra Labs, LLC. All rights reserved. See [LICENSE.md](LICENSE.md) and our [Terms of Use](https://code.andorralabs.com/terms).
