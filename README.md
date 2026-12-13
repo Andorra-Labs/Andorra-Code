@@ -15,7 +15,7 @@
   <a href="https://code.andorralabs.com"><img src="https://img.shields.io/badge/website-code.andorralabs.com-020015?style=flat-square" alt="Website"></a>
   <a href="https://code.andorralabs.com/docs"><img src="https://img.shields.io/badge/docs-code.andorralabs.com%2Fdocs-2563eb?style=flat-square" alt="Documentation"></a>
   <a href="https://code.andorralabs.com/download"><img src="https://img.shields.io/badge/download-Desktop%20%26%20CLI-181717?style=flat-square" alt="Download"></a>
-  <img src="https://img.shields.io/badge/status-early%20development-orange?style=flat-square" alt="Status: early development">
+  <a href="https://code.andorralabs.com"><img src="https://img.shields.io/badge/status-Closed%20Beta-orange?style=flat-square" alt="Status: Closed Beta"></a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ Along the way, **Andorra One**, our own proprietary trained System One decision 
 | **Curated Discover catalog** | Browse official **Andorra** skills, approved plugins, and example graphs in-app with 100% opt-in 1-click install and import. |
 
 > [!NOTE]
-> Andorra Code is in active development. Features, commands, and APIs may change without notice.
+> Andorra Code is currently in **Closed Beta** and active development. Features, commands, and APIs may change without notice. During Closed Beta, all tiers get unlimited **Andorra One** usage — sign up at [code.andorralabs.com](https://code.andorralabs.com).
 
 ## Get started
 
