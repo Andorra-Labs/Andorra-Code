@@ -43,34 +43,12 @@ Along the way, **Andorra One**, our own proprietary trained System One decision 
 
 ## Get started
 
-Andorra Code is available as both a **desktop app** and a **terminal app** (`andorra` / `andorracode`).
+Andorra Code is available as both a **desktop app** and a **terminal app** (`andorra` / `andorracode`) for macOS (Apple silicon), Windows, and Linux.
 
-### Desktop app
+1. Sign up for the Closed Beta at [code.andorralabs.com](https://code.andorralabs.com).
+2. Download the desktop app or follow the terminal app install instructions at [code.andorralabs.com/download](https://code.andorralabs.com/download).
 
-Download the desktop app for macOS (Apple silicon), Windows, or Linux at [code.andorralabs.com/download](https://code.andorralabs.com/download).
-
-### Terminal app
-
-**macOS and Linux** (bundles its own Node.js 22 runtime):
-
-```sh
-curl -fsSL https://updates.andorralabs.com/cli/install.sh | sh
-```
-
-**Any platform via npm** (requires [Node.js](https://nodejs.org) 22.19 or newer):
-
-```sh
-npm install -g @andorra-labs/code
-```
-
-Then run Andorra Code inside any project directory:
-
-```sh
-cd /path/to/your/project
-andorra
-```
-
-On first launch, type `/providers` to connect a model. Bring your Claude, Codex, or Antigravity subscription, add an API key, or point it at a local model server. Run `andorra update` anytime to upgrade to the latest release.
+Once installed, open the desktop app or run `andorra` inside any project directory. On first launch, type `/providers` to connect a model — bring your Claude, Codex, or Antigravity subscription, add an API key, or point it at a local model server. Run `andorra update` anytime to upgrade to the latest release.
 
 ## Official Plugins, Skills & Graphs
 
