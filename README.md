@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://code.andorralabs.com">
+  <a href="https://andorracode.com">
     <img src="assets/andorra-logo.png" alt="Andorra Code logo" width="128">
   </a>
 </p>
@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://code.andorralabs.com"><img src="https://img.shields.io/badge/website-code.andorralabs.com-020015?style=flat-square" alt="Website"></a>
-  <a href="https://code.andorralabs.com/docs"><img src="https://img.shields.io/badge/docs-code.andorralabs.com%2Fdocs-2563eb?style=flat-square" alt="Documentation"></a>
-  <a href="https://code.andorralabs.com/download"><img src="https://img.shields.io/badge/download-Desktop%20%26%20CLI-181717?style=flat-square" alt="Download"></a>
-  <a href="https://code.andorralabs.com"><img src="https://img.shields.io/badge/status-Closed%20Beta-orange?style=flat-square" alt="Status: Closed Beta"></a>
+  <a href="https://andorracode.com"><img src="https://img.shields.io/badge/website-andorracode.com-020015?style=flat-square" alt="Website"></a>
+  <a href="https://andorracode.com/docs"><img src="https://img.shields.io/badge/docs-andorracode.com%2Fdocs-2563eb?style=flat-square" alt="Documentation"></a>
+  <a href="https://andorracode.com/download"><img src="https://img.shields.io/badge/download-Desktop%20%26%20CLI-181717?style=flat-square" alt="Download"></a>
+  <a href="https://andorracode.com"><img src="https://img.shields.io/badge/status-Closed%20Beta-orange?style=flat-square" alt="Status: Closed Beta"></a>
 </p>
 
 <p align="center">
@@ -39,14 +39,14 @@ Along the way, **Andorra One**, our own proprietary trained System One decision 
 | **Curated Discover catalog** | Browse official **Andorra** skills, approved plugins, and example graphs in-app with 100% opt-in 1-click install and import. |
 
 > [!NOTE]
-> Andorra Code is currently in **Closed Beta** and active development. Features, commands, and APIs may change without notice. During Closed Beta, all tiers get unlimited **Andorra One** usage — sign up at [code.andorralabs.com](https://code.andorralabs.com).
+> Andorra Code is currently in **Closed Beta** and active development. Features, commands, and APIs may change without notice. During Closed Beta, all tiers get unlimited **Andorra One** usage — sign up at [andorracode.com](https://andorracode.com).
 
 ## Get started
 
 Andorra Code is available as both a **desktop app** and a **terminal app** (`andorra` / `andorracode`) for macOS (Apple silicon), Windows, and Linux.
 
-1. Sign up for the Closed Beta at [code.andorralabs.com](https://code.andorralabs.com).
-2. Download the desktop app or follow the terminal app install instructions at [code.andorralabs.com/download](https://code.andorralabs.com/download).
+1. Sign up for the Closed Beta at [andorracode.com](https://andorracode.com).
+2. Download the desktop app or follow the terminal app install instructions at [andorracode.com/download](https://andorracode.com/download).
 
 Once installed, open the desktop app or run `andorra` inside any project directory. On first launch, type `/providers` to connect a model — bring your Claude, Codex, or Antigravity subscription, add an API key, or point it at a local model server. Run `andorra update` anytime to upgrade to the latest release.
 
@@ -103,12 +103,12 @@ Build and edit graphs visually with the local **Graph Builder** (`andorra graph`
 
 ## Documentation & feedback
 
-- **Website & accounts:** [code.andorralabs.com](https://code.andorralabs.com)
-- **Documentation:** [code.andorralabs.com/docs](https://code.andorralabs.com/docs)
+- **Website & accounts:** [andorracode.com](https://andorracode.com)
+- **Documentation:** [andorracode.com/docs](https://andorracode.com/docs)
 - **Bug reports & security:** Run `/bug-report` inside Andorra Code to send a private report (issues on this GitHub repository are not monitored; see [SECURITY.md](SECURITY.md))
 
 ## License & about this repository
 
 This repository is the public home for Andorra Code's overview, official plugins and skills catalog, example graphs, and guides. Andorra Code is closed source, and external pull requests are not accepted here.
 
-© 2026 Andorra Labs, LLC. All rights reserved. See [LICENSE.md](LICENSE.md) and our [Terms of Use](https://code.andorralabs.com/terms).
+© 2026 Andorra Labs, LLC. All rights reserved. See [LICENSE.md](LICENSE.md) and our [Terms of Use](https://andorracode.com/terms).
