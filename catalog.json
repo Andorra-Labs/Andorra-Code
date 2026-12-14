@@ -3,6 +3,54 @@
   "repository": "Andorra-Labs/Andorra-Code",
   "ref": "main",
   "plugins": [],
-  "skills": [],
+  "skills": [
+    {
+      "id": "agent-toolkit-for-aws",
+      "name": "Agent Toolkit for AWS",
+      "description": "Official AWS-supported skills to help AI coding agents build, deploy, secure, and manage applications on AWS across CDK, CloudFormation, serverless, containers, Bedrock, data analytics, and SDKs.",
+      "publisher": "AWS",
+      "skillset": true,
+      "url": "https://github.com/aws/agent-toolkit-for-aws/tree/main/skills",
+      "homepage": "https://github.com/aws/agent-toolkit-for-aws",
+      "tags": ["aws", "cloud", "infrastructure", "serverless"]
+    },
+    {
+      "id": "gcp-cluster-toolkit",
+      "name": "Google Cloud Cluster Toolkit",
+      "description": "Official Google Cloud Cluster Toolkit skills for authoring AI/ML and HPC cluster blueprints, migrating XPK workflows to Cluster Toolkit, and debugging GKE Kueue workloads.",
+      "publisher": "Google Cloud",
+      "skillset": true,
+      "url": "https://github.com/GoogleCloudPlatform/cluster-toolkit/tree/main/skills",
+      "homepage": "https://github.com/GoogleCloudPlatform/cluster-toolkit",
+      "tags": ["gcp", "cloud", "gke", "hpc", "ai-ml"]
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "description": "Composable agentic software development methodology covering brainstorming, implementation planning, test-driven development, systematic debugging, parallel subagents, and code review.",
+      "publisher": "obra",
+      "skillset": true,
+      "url": "https://github.com/obra/superpowers",
+      "tags": ["workflow", "tdd", "planning", "debugging"]
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "Skills for Real Engineers",
+      "description": "Small, composable engineering skills for domain modeling, codebase design, writing PRDs and specs, vertical-slice planning, TDD, bug diagnosis, and code review.",
+      "publisher": "Matt Pocock",
+      "skillset": true,
+      "url": "https://github.com/mattpocock/skills",
+      "tags": ["engineering", "architecture", "testing", "typescript"]
+    },
+    {
+      "id": "pstack",
+      "name": "pstack",
+      "description": "Rigorous engineering playbooks and principles for high-quality parallel agent work, covering deep investigation, root-cause bug fixes, performance profiling, architecture, and verification.",
+      "publisher": "Cursor",
+      "skillset": true,
+      "url": "https://github.com/cursor/plugins/tree/main/pstack",
+      "tags": ["engineering", "code-review", "debugging", "verification"]
+    }
+  ],
   "graphs": []
 }

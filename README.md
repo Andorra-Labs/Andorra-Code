@@ -73,6 +73,12 @@ Andorra Code's desktop app reads [`catalog.json`](catalog.json) to populate the 
 Approved plugins, skills/skillsets, and example graphs will appear here and in the in-app **Discover** popup as they are published.
 
 - **Official Skills & Skillsets (`Andorra`):** Watch this repository for upcoming opt-in skillsets published under `Andorra`. Andorra Code also ships built-in skills (such as `/graph-manager`, `/doctor`, `/diagram`, and `/mockup`) visible at the top of **Discover**.
+- **Approved Skills & Skillsets:**
+  - **[Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws)** (`AWS`) — Official AWS skills for building, deploying, securing, and managing applications on AWS.
+  - **[Google Cloud Cluster Toolkit](https://github.com/GoogleCloudPlatform/cluster-toolkit)** (`Google Cloud`) — Skills for authoring AI/ML and HPC cluster blueprints, migrating from XPK, and debugging GKE Kueue workloads.
+  - **[Superpowers](https://github.com/obra/superpowers)** (`obra`) — Composable software development methodology for brainstorming, planning, TDD, debugging, and code review.
+  - **[Skills for Real Engineers](https://github.com/mattpocock/skills)** (`Matt Pocock`) — Composable engineering skills for domain modeling, codebase design, specs, TDD, and review.
+  - **[pstack](https://github.com/cursor/plugins/tree/main/pstack)** (`Cursor`) — Rigorous engineering playbooks and verification principles for parallel agent workflows.
 - **Approved Plugins:** *None published yet — check [`catalog.json`](catalog.json) or open **Discover** in Andorra Code for the latest list.*
 - **Example Graphs:** *None published yet — check [`catalog.json`](catalog.json), [`graphs/`](graphs/), or open **Discover** in Andorra Code for the latest list.*
 
