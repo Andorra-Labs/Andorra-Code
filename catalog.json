@@ -50,7 +50,66 @@
       "skillset": true,
       "url": "https://github.com/cursor/plugins/tree/main/pstack",
       "tags": ["engineering", "code-review", "debugging", "verification"]
+    },
+    {
+      "id": "android-skills",
+      "name": "Android Skills",
+      "description": "Official Android development skills from developer.android.com covering Gradle/AGP upgrades, CameraX, on-device AI (LiteRT, ML Kit GenAI, AppFunctions), Android CLI, identity, and Cars.",
+      "publisher": "Android",
+      "skillset": true,
+      "url": "https://github.com/android/skills",
+      "tags": ["android", "mobile", "kotlin", "jetpack"]
+    },
+    {
+      "id": "swift-ios-skills",
+      "name": "Swift iOS Skills",
+      "description": "86 modern Apple platform skills for iOS 26+, Swift 6.3, and SwiftUI covering Liquid Glass, structured concurrency, Foundation Models, StoreKit 2, SwiftData, App Intents, and App Store review.",
+      "publisher": "Derek Pearson",
+      "skillset": true,
+      "url": "https://github.com/dpearson2699/swift-ios-skills",
+      "tags": ["ios", "swift", "swiftui", "mobile", "apple"]
     }
   ],
-  "graphs": []
+  "graphs": [
+    {
+      "id": "plan-build-review",
+      "name": "Plan, Build & Review",
+      "description": "Read-only Orchestrator explores the codebase and confirms the plan and tradeoffs with you via ask_user, Builder implements and tests it, and Reviewer loops findings back up to 3 times.",
+      "publisher": "Andorra",
+      "official": true,
+      "path": "graphs/plan-build-review.json",
+      "nodeCount": 4,
+      "tags": ["planning", "review", "multi-agent"]
+    },
+    {
+      "id": "feature-development",
+      "name": "Feature Development",
+      "description": "Delegating Orchestrator fans out independent work items across up to 4 parallel worktree subagents, Test Fixer verifies the suite, Code Reviewer audits the diff, and Summarizer reports results.",
+      "publisher": "Andorra",
+      "official": true,
+      "path": "graphs/feature-development.json",
+      "nodeCount": 5,
+      "tags": ["multi-agent", "parallel", "testing", "review"]
+    },
+    {
+      "id": "bug-investigation-and-fix",
+      "name": "Bug Investigation & Fix",
+      "description": "Test-first debugging workflow: read-only Investigator isolates the root cause, Fixer writes a failing regression test and minimal fix, and read-only Verifier audits the diff and test evidence.",
+      "publisher": "Andorra",
+      "official": true,
+      "path": "graphs/bug-investigation-and-fix.json",
+      "nodeCount": 4,
+      "tags": ["debugging", "tdd", "verification"]
+    },
+    {
+      "id": "pr-review-loop",
+      "name": "Build & PR Review Loop",
+      "description": "End-to-end GitHub pull request workflow: Builder implements, verifies, and opens a ready-for-review PR, then Andorra Review audits the PR for up to 3 rounds and loops findings back until clean.",
+      "publisher": "Andorra",
+      "official": true,
+      "path": "graphs/pr-review-loop.json",
+      "nodeCount": 3,
+      "tags": ["pull-request", "github", "code-review"]
+    }
+  ]
 }

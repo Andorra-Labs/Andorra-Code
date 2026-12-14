@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 4,
+  "id": "pr-review-loop",
+  "name": "Build & PR Review Loop",
+  "revision": 1,
+  "entry": "builder",
+  "metadata": {
+    "description": "End-to-end GitHub pull request workflow using Andorra's built-in Review step: the Builder implements the task on a branch, verifies it, and opens a ready-for-review pull request, then Andorra Review audits the PR for up to 3 rounds and loops findings back until clean."
+  },
+  "nodes": {
+    "builder": {
+      "id": "builder",
+      "name": "Builder",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read-write",
+        "shell": "allowed",
+        "git": "write",
+        "github": "pull-request",
+        "browser": "playwright",
+        "deployment": "allowed"
+      },
+      "subagents": {
+        "mode": "auto",
+        "may": "read-only"
+      },
+      "position": {
+        "x": 80,
+        "y": 180
+      },
+      "instruction": "Implement the task on a dedicated branch, verify with relevant builds and tests, push, and open a ready-for-review GitHub pull request. On subsequent review rounds, fix every valid finding, push updated commits, re-verify, and resolve the review threads you fixed (or reply with clear reasoning if a finding is disputed).",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "andorra-review": {
+      "id": "andorra-review",
+      "name": "Andorra Review",
+      "type": "review",
+      "review": {
+        "rounds": 3,
+        "when": "ready"
+      },
+      "position": {
+        "x": 400,
+        "y": 180
+      }
+    },
+    "done": {
+      "id": "done",
+      "name": "Done",
+      "type": "end",
+      "position": {
+        "x": 720,
+        "y": 180
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "builder-review",
+      "source": "builder",
+      "outcome": "completed",
+      "target": "andorra-review"
+    },
+    {
+      "id": "review-findings",
+      "source": "andorra-review",
+      "outcome": "findings",
+      "target": "builder"
+    },
+    {
+      "id": "review-clean",
+      "source": "andorra-review",
+      "outcome": "clean",
+      "target": "done"
+    },
+    {
+      "id": "review-stopped",
+      "source": "andorra-review",
+      "outcome": "stopped",
+      "target": "done"
+    }
+  ]
+}

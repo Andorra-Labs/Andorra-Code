@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 4,
+  "id": "plan-build-review",
+  "name": "Plan, Build & Review",
+  "revision": 1,
+  "entry": "orchestrator",
+  "metadata": {
+    "description": "Interactive planning, implementation, and review workflow: a read-only Orchestrator explores the repository (with a Researcher helper) and confirms the plan and tradeoffs with you via ask_user before any files change, a Builder implements and tests the confirmed plan, and a read-only Reviewer loops findings back up to 3 times."
+  },
+  "nodes": {
+    "orchestrator": {
+      "id": "orchestrator",
+      "name": "Orchestrator",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "auto",
+        "may": "read-only",
+        "helpers": [
+          {
+            "id": "researcher",
+            "name": "Researcher",
+            "instruction": "Answer the question you are given about the repository or the task. Report evidence: the file paths, interfaces and tests that support each finding, and say plainly what you could not establish. Do not change files.",
+            "capabilities": {
+              "filesystem": "read",
+              "shell": "read-only",
+              "git": "read",
+              "github": "none",
+              "browser": "playwright",
+              "deployment": "none"
+            },
+            "agent": "researcher"
+          }
+        ]
+      },
+      "position": {
+        "x": 80,
+        "y": 180
+      },
+      "instruction": "Understand the requested work before anyone changes files. Inspect the relevant repository files, components, interfaces, architecture and testing patterns, and ground every finding in the paths you inspected; say what is evidence and what is unknown. Ask the user to confirm the requirements, acceptance criteria, design preferences and important tradeoffs with ask_user, and wait for a real answer: never infer approval from silence. Publish your plan with update_todos. Then summarize the confirmed requirements, design considerations and findings, and finish with one concrete task instruction for the Builder.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "builder": {
+      "id": "builder",
+      "name": "Builder",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "subagents": {
+        "mode": "auto",
+        "may": "read-only"
+      },
+      "position": {
+        "x": 400,
+        "y": 180
+      },
+      "instruction": "Implement the confirmed plan and task instruction completely, and verify your changes with the relevant builds and tests. When the Reviewer returns findings, fix each issue and re-verify before completing.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "reviewer": {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "off"
+      },
+      "position": {
+        "x": 720,
+        "y": 180
+      },
+      "instruction": "Review the git diff and surrounding code against the confirmed plan and original task, running read-only checks where helpful. Finish with \"pass\" when the change meets every requirement cleanly, or \"needs work\" with each concrete fix required.",
+      "completion": {
+        "mode": "outcomes",
+        "outcomes": [
+          "pass",
+          "needs work"
+        ],
+        "criteria": {
+          "pass": "The implementation matches the confirmed plan and task requirements with passing checks and no blocking issues.",
+          "needs work": "A defect, missing edge case, unverified behavior, or unmet requirement remains; each required fix is listed concretely."
+        }
+      }
+    },
+    "done": {
+      "id": "done",
+      "name": "Done",
+      "type": "end",
+      "position": {
+        "x": 1040,
+        "y": 180
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "orchestrator-builder",
+      "source": "orchestrator",
+      "outcome": "completed",
+      "target": "builder"
+    },
+    {
+      "id": "builder-reviewer",
+      "source": "builder",
+      "outcome": "completed",
+      "target": "reviewer"
+    },
+    {
+      "id": "reviewer-pass",
+      "source": "reviewer",
+      "outcome": "pass",
+      "target": "done"
+    },
+    {
+      "id": "reviewer-needs-work",
+      "source": "reviewer",
+      "outcome": "needs work",
+      "target": "builder",
+      "repeat": {
+        "max": 3,
+        "then": "stop"
+      }
+    }
+  ]
+}
