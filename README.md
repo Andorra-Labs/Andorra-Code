@@ -79,8 +79,14 @@ Approved plugins, skills/skillsets, and example graphs will appear here and in t
   - **[Superpowers](https://github.com/obra/superpowers)** (`obra`) — Composable software development methodology for brainstorming, planning, TDD, debugging, and code review.
   - **[Skills for Real Engineers](https://github.com/mattpocock/skills)** (`Matt Pocock`) — Composable engineering skills for domain modeling, codebase design, specs, TDD, and review.
   - **[pstack](https://github.com/cursor/plugins/tree/main/pstack)** (`Cursor`) — Rigorous engineering playbooks and verification principles for parallel agent workflows.
+  - **[Android Skills](https://github.com/android/skills)** (`Android`) — Official Android development skills from `developer.android.com` covering AGP upgrades, CameraX, on-device AI, and Android CLI.
+  - **[Swift iOS Skills](https://github.com/dpearson2699/swift-ios-skills)** (`Derek Pearson`) — 86 skills for iOS 26+, Swift 6.3, SwiftUI, structured concurrency, SwiftData, StoreKit 2, and Apple frameworks.
 - **Approved Plugins:** *None published yet — check [`catalog.json`](catalog.json) or open **Discover** in Andorra Code for the latest list.*
-- **Example Graphs:** *None published yet — check [`catalog.json`](catalog.json), [`graphs/`](graphs/), or open **Discover** in Andorra Code for the latest list.*
+- **Example Graphs (`Andorra`):**
+  - **[Plan, Build & Review](graphs/plan-build-review.json)** (`4` nodes) — Read-only Orchestrator explores the codebase and confirms the plan with you via `ask_user`, Builder implements and tests it, and Reviewer loops findings back up to 3 times.
+  - **[Feature Development](graphs/feature-development.json)** (`5` nodes) — Read-only delegating Orchestrator dispatches up to 4 parallel worktree subagents, Test Fixer verifies the full suite, Code Reviewer audits the diff, and Summarizer reports results.
+  - **[Bug Investigation & Fix](graphs/bug-investigation-and-fix.json)** (`4` nodes) — Test-first debugging pipeline with a read-only Investigator, regression-test Fixer, and read-only Verifier loop.
+  - **[Build & PR Review Loop](graphs/pr-review-loop.json)** (`3` nodes) — End-to-end GitHub pull request workflow pairing a Builder with Andorra's built-in 3-round `Andorra Review` step.
 
 ### Installing from the terminal
 

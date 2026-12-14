@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 4,
+  "id": "bug-investigation-and-fix",
+  "name": "Bug Investigation & Fix",
+  "revision": 1,
+  "entry": "investigator",
+  "metadata": {
+    "description": "Test-first debugging workflow: a read-only Investigator inspects code paths and logs to isolate the root cause with file-and-line evidence, a Fixer writes a failing regression test and implements the minimal fix, and a read-only Verifier audits the diff and test evidence (looping back up to 3 times if incomplete)."
+  },
+  "nodes": {
+    "investigator": {
+      "id": "investigator",
+      "name": "Investigator",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "auto",
+        "may": "read-only"
+      },
+      "position": {
+        "x": 80,
+        "y": 180
+      },
+      "instruction": "Investigate the reported bug using read-only code inspection, git history, read-only shell diagnostics, or browser observation. Isolate the exact root cause with file-and-line evidence, and propose a minimal fix along with concrete regression test cases.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "fixer": {
+      "id": "fixer",
+      "name": "Fixer",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "subagents": {
+        "mode": "auto",
+        "may": "read-only"
+      },
+      "position": {
+        "x": 400,
+        "y": 180
+      },
+      "instruction": "Write a failing regression test reproducing the root cause, implement the minimal fix, and run the regression test plus related test suite to confirm everything passes. Address any gaps sent back by the Verifier.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "verifier": {
+      "id": "verifier",
+      "name": "Verifier",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "off"
+      },
+      "position": {
+        "x": 720,
+        "y": 180
+      },
+      "instruction": "Audit the git diff, surrounding callers, and recorded test output to confirm the root cause is truly resolved, the regression test would fail without the fix, and no unrelated regressions were introduced.",
+      "completion": {
+        "mode": "outcomes",
+        "outcomes": [
+          "verified",
+          "incomplete"
+        ],
+        "criteria": {
+          "verified": "The root cause is resolved, the regression test covers the defect and passes, and no blocking edge cases remain.",
+          "incomplete": "The fix is incomplete, lacks a reliable regression test, or misses an important edge case."
+        }
+      }
+    },
+    "done": {
+      "id": "done",
+      "name": "Done",
+      "type": "end",
+      "position": {
+        "x": 1040,
+        "y": 180
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "investigator-fixer",
+      "source": "investigator",
+      "outcome": "completed",
+      "target": "fixer"
+    },
+    {
+      "id": "fixer-verifier",
+      "source": "fixer",
+      "outcome": "completed",
+      "target": "verifier"
+    },
+    {
+      "id": "verifier-done",
+      "source": "verifier",
+      "outcome": "verified",
+      "target": "done"
+    },
+    {
+      "id": "verifier-retry",
+      "source": "verifier",
+      "outcome": "incomplete",
+      "target": "fixer",
+      "repeat": {
+        "max": 3,
+        "then": "stop"
+      }
+    }
+  ]
+}

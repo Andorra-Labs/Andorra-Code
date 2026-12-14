@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 4,
+  "id": "feature-development",
+  "name": "Feature Development",
+  "revision": 1,
+  "entry": "orchestrator",
+  "metadata": {
+    "description": "Parallel multi-agent feature workflow: a read-only delegating Orchestrator splits work across up to 4 parallel worktree implementer subagents and integrates their diffs, a Test Fixer runs and repairs the full suite (escalating persistent failures back to the Orchestrator), a read-only Code Reviewer loops findings back until clean, and a read-only Summarizer reports the verified change."
+  },
+  "nodes": {
+    "orchestrator": {
+      "id": "orchestrator",
+      "name": "Orchestrator",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "auto",
+        "may": "edit-files",
+        "maxConcurrent": 4
+      },
+      "position": {
+        "x": 80,
+        "y": 180
+      },
+      "instruction": "Explore the repository, publish a concrete implementation plan with update_todos (including tests and any affected documentation or changelog updates), and split it into independent work items. Delegate independent work items to up to 4 parallel implementer subagents — each writing its code/docs in its worktree and running targeted checks — then review and accept their changes cleanly. When escalated test failures arrive from the Test Fixer or findings arrive from the Code Reviewer, update the plan and dispatch targeted fixes to implementer subagents before handing off again.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "test-fixer": {
+      "id": "test-fixer",
+      "name": "Test Fixer",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "subagents": {
+        "mode": "off"
+      },
+      "position": {
+        "x": 400,
+        "y": 180
+      },
+      "instruction": "Run the project's full relevant build and test suite after all implementation work items are integrated. If failures occur, diagnose and fix them directly and re-run the suite (up to 3 local fix attempts). Report \"pass\" once all checks pass, or \"escalate\" with exact failing tests and root-cause notes if architectural or cross-cutting issues require Orchestrator replanning.",
+      "completion": {
+        "mode": "outcomes",
+        "outcomes": [
+          "pass",
+          "escalate"
+        ],
+        "criteria": {
+          "pass": "The relevant build and test suite pass with no remaining failures.",
+          "escalate": "Failures persist after up to 3 local fix attempts and require Orchestrator replanning."
+        }
+      }
+    },
+    "reviewer": {
+      "id": "reviewer",
+      "name": "Code Reviewer",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "off"
+      },
+      "position": {
+        "x": 720,
+        "y": 180
+      },
+      "instruction": "Review the combined git diff against the implementation plan and the user's original task. Check correctness, edge cases, regressions, security, documentation updates, and test coverage. Report \"pass\" when nothing blocks the change, or \"findings\" with concrete, actionable file-and-line feedback for the Orchestrator to reassign.",
+      "completion": {
+        "mode": "outcomes",
+        "outcomes": [
+          "pass",
+          "findings"
+        ],
+        "criteria": {
+          "pass": "The combined diff satisfies the plan and task requirements with no blocking bugs or missing tests.",
+          "findings": "One or more concrete bugs, design issues, or missing checks must be fixed before finishing."
+        }
+      }
+    },
+    "summarizer": {
+      "id": "summarizer",
+      "name": "Summarizer",
+      "type": "agent",
+      "modelRouting": "auto",
+      "a1Enabled": true,
+      "capabilities": {
+        "filesystem": "read",
+        "shell": "read-only",
+        "git": "read",
+        "github": "none",
+        "browser": "playwright",
+        "deployment": "none"
+      },
+      "subagents": {
+        "mode": "off"
+      },
+      "position": {
+        "x": 1040,
+        "y": 180
+      },
+      "instruction": "Synthesize the verified implementation, test results, and review history into a concise final report covering what changed, key files touched, exact verification commands and results, and any follow-up notes. Do not modify files after review sign-off.",
+      "completion": {
+        "mode": "single",
+        "outcome": "completed"
+      }
+    },
+    "done": {
+      "id": "done",
+      "name": "Done",
+      "type": "end",
+      "position": {
+        "x": 1340,
+        "y": 180
+      }
+    }
+  },
+  "edges": [
+    {
+      "id": "orchestrator-test-fixer",
+      "source": "orchestrator",
+      "outcome": "completed",
+      "target": "test-fixer"
+    },
+    {
+      "id": "test-fixer-pass",
+      "source": "test-fixer",
+      "outcome": "pass",
+      "target": "reviewer"
+    },
+    {
+      "id": "test-fixer-escalate",
+      "source": "test-fixer",
+      "outcome": "escalate",
+      "target": "orchestrator",
+      "repeat": {
+        "max": 3,
+        "then": "stop"
+      }
+    },
+    {
+      "id": "reviewer-pass",
+      "source": "reviewer",
+      "outcome": "pass",
+      "target": "summarizer"
+    },
+    {
+      "id": "reviewer-findings",
+      "source": "reviewer",
+      "outcome": "findings",
+      "target": "orchestrator",
+      "repeat": {
+        "max": 3,
+        "then": "stop"
+      }
+    },
+    {
+      "id": "summarizer-done",
+      "source": "summarizer",
+      "outcome": "completed",
+      "target": "done"
+    }
+  ]
+}
